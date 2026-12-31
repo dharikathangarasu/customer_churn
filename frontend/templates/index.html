@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Customer Churn Prediction</h1>
+        <p>Machine Learning Based Prediction System</p>
+
+        <form action="/predict" method="POST">
+
+            <h2>Customer Details</h2>
+
+            <label>State</label>
+            <input type="text" name="State" required>
+
+            <label>Account Length</label>
+            <input type="number" name="Account length" required>
+
+            <label>Area Code</label>
+            <input type="number" name="Area code" required>
+
+            <label>International Plan</label>
+            <select name="International plan">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+            </select>
+
+            <label>Voice Mail Plan</label>
+            <select name="Voice mail plan">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+            </select>
+
+            <label>Number Vmail Messages</label>
+            <input type="number" name="Number vmail messages" required>
+
+            <label>Total Day Minutes</label>
+            <input type="number" step="any" name="Total day minutes" required>
+
+            <label>Total Day Calls</label>
+            <input type="number" name="Total day calls" required>
+
+            <label>Total Day Charge</label>
+            <input type="number" step="any" name="Total day charge" required>
+
+            <label>Total Eve Minutes</label>
+            <input type="number" step="any" name="Total eve minutes" required>
+
+            <label>Total Eve Calls</label>
+            <input type="number" name="Total eve calls" required>
+
+            <label>Total Eve Charge</label>
+            <input type="number" step="any" name="Total eve charge" required>
+
+            <label>Total Night Minutes</label>
+            <input type="number" step="any" name="Total night minutes" required>
+
+            <label>Total Night Calls</label>
+            <input type="number" name="Total night calls" required>
+
+            <label>Total Night Charge</label>
+            <input type="number" step="any" name="Total night charge" required>
+
+            <label>Total International Minutes</label>
+            <input type="number" step="any" name="Total intl minutes" required>
+
+            <label>Total International Calls</label>
+            <input type="number" name="Total intl calls" required>
+
+            <label>Total International Charge</label>
+            <input type="number" step="any" name="Total intl charge" required>
+
+            <label>Customer Service Calls</label>
+            <input type="number" name="Customer service calls" required>
+
+            <button type="submit">Predict Customer Churn</button>
+
+        </form>
+
+        {% if results %}
+        <div class="result">
+
+            <h2>Prediction Results</h2>
+
+            {% for model, prediction in results.items() %}
+                <p>{{ model }} : <b>{{ prediction }}</b></p>
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
